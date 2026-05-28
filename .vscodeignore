@@ -1,0 +1,7 @@
+.github/**
+scripts/**
+src/**
+test/**
+tsconfig.json
+package-lock.json
+*.vsix

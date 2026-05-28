@@ -1,0 +1,107 @@
+{
+  "name": "makepay-vscode",
+  "displayName": "MakePay",
+  "description": "MakePay developer helpers for payment links, webhooks, and local integration setup.",
+  "version": "0.1.0",
+  "publisher": "makepayio",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/makecryptoio/makepay-vscode-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/makecryptoio/makepay-vscode-extension/issues"
+  },
+  "homepage": "https://github.com/makecryptoio/makepay-vscode-extension#readme",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "makepay",
+    "payments",
+    "webhooks",
+    "crypto",
+    "developer-tools"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "activationEvents": [
+    "onCommand:makepay.configureCredentials",
+    "onCommand:makepay.createPaymentLink",
+    "onCommand:makepay.inspectPaymentLink",
+    "onCommand:makepay.verifyWebhookSignature",
+    "onCommand:makepay.generateEnvSnippet",
+    "onCommand:makepay.clearCredentials",
+    "onCommand:makepay.openDocs"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "makepay.configureCredentials",
+        "title": "MakePay: Configure Credentials"
+      },
+      {
+        "command": "makepay.createPaymentLink",
+        "title": "MakePay: Create Payment Link"
+      },
+      {
+        "command": "makepay.inspectPaymentLink",
+        "title": "MakePay: Inspect Payment Link"
+      },
+      {
+        "command": "makepay.verifyWebhookSignature",
+        "title": "MakePay: Verify Webhook Signature"
+      },
+      {
+        "command": "makepay.generateEnvSnippet",
+        "title": "MakePay: Generate .env Snippet"
+      },
+      {
+        "command": "makepay.clearCredentials",
+        "title": "MakePay: Clear Stored Credentials"
+      },
+      {
+        "command": "makepay.openDocs",
+        "title": "MakePay: Open Docs"
+      }
+    ],
+    "configuration": {
+      "title": "MakePay",
+      "properties": {
+        "makepay.baseUrl": {
+          "type": "string",
+          "default": "https://www.makecrypto.io",
+          "description": "MakePay Partner API base URL."
+        },
+        "makepay.defaultCurrency": {
+          "type": "string",
+          "default": "USD",
+          "description": "Default currency used by Create Payment Link."
+        },
+        "makepay.defaultReturnUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Default return URL used by Create Payment Link."
+        },
+        "makepay.openPaymentLinkAfterCreate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the hosted payment link in the browser after creation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.9.0"
+  }
+}
